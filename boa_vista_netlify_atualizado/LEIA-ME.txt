@@ -1,0 +1,44 @@
+TOLDOS E ESTOFADOS BOA VISTA — VERSÃO ESTÁTICA PARA NETLIFY
+
+ESTRUTURA
+- index.html: página do site
+- style.css: aparência
+- app.js: interações e carregamento do conteúdo
+- content.json: textos/fotos das seções Toldos, Serviços e Materiais
+- img/logo.png: logo
+- netlify.toml: configuração de publicação
+
+COMO PUBLICAR
+1. Extraia este ZIP.
+2. Envie os arquivos e a pasta img para a raiz do repositório GitHub (não coloque dentro de outra pasta).
+3. Na Netlify, escolha Add new site > Import an existing project e conecte o repositório.
+4. Build command: deixe vazio. Publish directory: . (ponto).
+5. Faça o deploy.
+
+FORMULÁRIO
+O formulário usa Netlify Forms e não precisa de banco de dados. Depois do primeiro deploy, abra o painel do site na Netlify e confira Forms para verificar se o formulário contato foi detectado. Faça um envio de teste.
+
+COMO ATUALIZAR FOTOS E SERVIÇOS
+1. Coloque as imagens em uma pasta, por exemplo: img/servicos/sofa-01.jpg.
+2. Edite content.json no GitHub. Exemplo:
+
+{
+  "toldos": [
+    { "titulo": "Toldo articulado", "descricao": "Descrição do modelo.", "imagem": "img/toldos/toldo-01.jpg" }
+  ],
+  "servicos": [
+    { "titulo": "Reforma de sofá", "descricao": "Antes e depois.", "imagem": "img/servicos/sofa-01.jpg" }
+  ],
+  "materiais": [
+    { "titulo": "Tecido", "descricao": "Descrição do material.", "imagem": "img/materiais/tecido-01.jpg" }
+  ]
+}
+
+Salve/commit no GitHub. A Netlify fará um novo deploy automaticamente. Os caminhos das imagens devem ser relativos à raiz do site.
+
+IMPORTANTE
+- Esta versão remove login/painel antigo porque ele dependia de um servidor Node, API e armazenamento JSON local, incompatíveis com hospedagem estática simples.
+- Não existe usuário/senha de administrador nesta versão. A edição é feita pelo GitHub, com acesso à conta autorizada.
+- Não use localStorage para guardar mensagens ou conteúdo que todos os visitantes precisam ver.
+- Se o formulário não aparecer em Forms, confirme que o HTML com data-netlify foi publicado e rode um novo deploy.
+- Nenhum banco de dados ou comando npm é necessário.

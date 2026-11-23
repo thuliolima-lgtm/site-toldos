@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toldos e Estofados Boa Vista - Alterosa/MG</title>
+  <meta name="description" content="Toldos de mola automática e reforma de estofados em Alterosa-MG.">
+  <meta name="theme-color" content="#0d0d0d">
+
+  <script>
+    (function () {
+      try {
+        const tema = localStorage.getItem('bv_tema');
+        if (tema === 'claro' || tema === 'escuro') {
+          document.documentElement.dataset.tema = tema;
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="pular" href="#principal">Pular para o conteúdo</a>
+
+<header class="topo">
+  <a href="#inicio" class="marca">
+    Toldos e Estofados <span>Boa Vista</span>
+  </a>
+
+  <nav id="menu" aria-label="Menu principal">
+    <a href="#toldos">Toldos</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#materiais">Materiais</a>
+    <a href="#contato">Contato</a>
+  </nav>
+
+  <div class="acoes">
+    <button id="btnTema" class="icone-btn" type="button" aria-label="Alternar tema">☀/☾</button>
+
+    <button id="btnMenu" class="icone-btn menu-btn" type="button"
+      aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+      ☰
+    </button>
+  </div>
+</header>
+
+<!-- SITE PÚBLICO -->
+<main id="principal">
+
+  <section id="inicio" class="hero">
+    <div class="hero-txt">
+      <h1>Toldos e Estofados Boa Vista</h1>
+      <p class="local">Alterosa - MG</p>
+
+      <p>
+        Toldos de mola automática e reforma de sofás, poltronas e cadeiras.
+        Qualidade, preço justo e conforto. Buscamos e entregamos em qualquer
+        cidade da região.
+      </p>
+
+      <div class="botoes">
+        <a class="btn zap"
+          href="https://wa.me/5535998256383?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento."
+          target="_blank" rel="noopener">
+          Pedir orçamento no WhatsApp
+        </a>
+
+        <a class="btn sec" href="#servicos">Ver serviços realizados</a>
+      </div>
+    </div>
+
+    <img class="hero-img" src="img/logo.png"
+      alt="Logo Toldos e Estofados Boa Vista">
+  </section>
+
+  <section class="passos-wrap" aria-label="Como funciona">
+    <ol class="passos">
+      <li>
+        <span>1</span>
+        <div>
+          <strong>Chama a gente</strong><br>
+          Pelo WhatsApp, conta o que você precisa.
+        </div>
+      </li>
+
+      <li>
+        <span>2</span>
+        <div>
+          <strong>Orçamento</strong><br>
+          Passamos o valor e combinamos os detalhes.
+        </div>
+      </li>
+
+      <li>
+        <span>3</span>
+        <div>
+          <strong>Buscamos e entregamos</strong><br>
+          Em Alterosa e em qualquer cidade da região.
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="toldos" class="secao">
+    <h2>Tipos de toldos</h2>
+    <p class="sub">
+      Nossos toldos são de mola automática. Fale com a gente para escolher
+      o modelo e a cor que combinam com seu espaço.
+    </p>
+    <div class="grade" id="grade-toldos"></div>
+  </section>
+
+  <section id="servicos" class="secao alt">
+    <div class="miolo">
+      <h2>Serviços realizados</h2>
+      <p class="sub">
+        Alguns trabalhos que já fizemos. Toque na foto para ampliar.
+      </p>
+      <div class="grade" id="grade-servicos"></div>
+    </div>
+  </section>
+
+  <section id="materiais" class="secao">
+    <h2>Materiais</h2>
+    <p class="sub">
+      Conheça alguns dos tecidos, lonas e materiais utilizados em nossos trabalhos.
+    </p>
+    <div class="grade" id="grade-materiais"></div>
+  </section>
+
+  <section id="contato" class="secao alt">
+    <div class="miolo">
+      <h2>Contato</h2>
+      <p class="sub">
+        Atendemos Alterosa e toda a região. Chame no WhatsApp ou deixe
+        sua mensagem aqui.
+      </p>
+
+      <div class="contato-grid">
+        <div class="contato-info">
+          <p>
+            <strong>WhatsApp / telefone</strong><br>
+            <a href="https://wa.me/5535998256383" target="_blank" rel="noopener">
+              (35) 99825-6383
+            </a>
+          </p>
+
+          <p>
+            <strong>Endereço</strong><br>
+            Rua Lésio Silva, 57<br>
+            Alterosa - MG<br>
+            <a href="https://www.google.com/maps/search/?api=1&query=Rua+L%C3%A9sio+Silva+57+Alterosa+MG"
+              target="_blank" rel="noopener">
+              Ver no mapa
+            </a>
+          </p>
+
+          <p>Buscamos e entregamos em qualquer cidade.</p>
+        </div>
+
+        <form id="formContato" class="form" name="contato" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="contato">
+          <p hidden><label>Não preencha: <input name="bot-field"></label></p>
+          <label>
+            Seu nome
+            <input name="nome" required maxlength="80" autocomplete="name">
+          </label>
+
+          <label>
+            Telefone / WhatsApp
+            <input name="telefone" maxlength="30" autocomplete="tel"
+              inputmode="tel" placeholder="(35) 99999-9999">
+          </label>
+
+          <label>
+            Mensagem
+            <textarea name="mensagem" rows="4" required maxlength="1500"
+              placeholder="Conte o que você precisa: toldo, reforma de sofá..."></textarea>
+          </label>
+
+          <div class="botoes">
+            <button class="btn zap" type="submit">Enviar mensagem</button>
+            <button class="btn sec" type="button" id="btnZapForm">
+              Enviar pelo WhatsApp
+            </button>
+          </div>
+
+          <p class="aviso" id="msgContato" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="app.js" defer></script>
+</body>
+</html>
