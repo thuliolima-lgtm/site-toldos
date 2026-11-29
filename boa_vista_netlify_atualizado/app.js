@@ -1,6 +1,5 @@
 (() => {
   const $ = (id) => document.getElementById(id);
-  const ZAP = '5535998256383';
 
   // Tema claro/escuro
   const temaSalvo = localStorage.getItem('bv_tema');
@@ -26,16 +25,49 @@
     btnMenu?.setAttribute('aria-expanded', 'false');
   }));
 
+  // Janela para visualizar as fotos dentro do próprio site
+  const visualizador = document.createElement('dialog');
+  visualizador.className = 'visualizador-foto';
+  visualizador.setAttribute('aria-label', 'Visualização da foto');
+  const fechar = document.createElement('button');
+  fechar.type = 'button';
+  fechar.className = 'fechar-visualizador';
+  fechar.textContent = '×';
+  fechar.setAttribute('aria-label', 'Fechar foto');
+  const fotoAmpliada = document.createElement('img');
+  fotoAmpliada.alt = 'Foto ampliada';
+  visualizador.append(fechar, fotoAmpliada);
+  document.body.append(visualizador);
+
+  fechar.addEventListener('click', () => visualizador.close());
+  visualizador.addEventListener('click', (event) => {
+    if (event.target === visualizador) visualizador.close();
+  });
+
   function criarCard(item) {
     const article = document.createElement('article');
     article.className = 'card';
+
     if (item.imagem) {
+      const botaoFoto = document.createElement('button');
+      botaoFoto.type = 'button';
+      botaoFoto.className = 'foto-btn';
+      botaoFoto.setAttribute('aria-label', 'Ampliar foto');
+
       const img = document.createElement('img');
       img.src = item.imagem;
       img.alt = item.titulo || 'Trabalho realizado pela Boa Vista';
       img.loading = 'lazy';
-      article.append(img);
+
+      botaoFoto.append(img);
+      botaoFoto.addEventListener('click', () => {
+        fotoAmpliada.src = item.imagem;
+        fotoAmpliada.alt = img.alt;
+        visualizador.showModal();
+      });
+      article.append(botaoFoto);
     }
+
     const corpo = document.createElement('div');
     corpo.className = 'card-conteudo';
     if (item.titulo) {
@@ -74,45 +106,4 @@
     }
   }
   carregarConteudo();
-
-  // Formulário processado pela própria Netlify (sem banco de dados).
-  const form = $('formContato');
-  form?.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const aviso = $('msgContato');
-    const botao = form.querySelector('button[type="submit"]');
-    botao.disabled = true;
-    aviso.textContent = 'Enviando...';
-    try {
-      const dados = new URLSearchParams(new FormData(form)).toString();
-      const resposta = await fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: dados
-      });
-      if (!resposta.ok) throw new Error('Falha no envio. Tente pelo WhatsApp.');
-      form.reset();
-      aviso.textContent = 'Mensagem enviada! Obrigado pelo contato.';
-      aviso.className = 'aviso sucesso';
-    } catch (erro) {
-      aviso.textContent = erro.message || 'Não foi possível enviar. Tente pelo WhatsApp.';
-      aviso.className = 'aviso erro';
-    } finally {
-      botao.disabled = false;
-    }
-  });
-
-  $('btnZapForm')?.addEventListener('click', () => {
-    const form = $('formContato');
-    const nome = form.nome.value.trim();
-    const telefone = form.telefone.value.trim();
-    const mensagem = form.mensagem.value.trim();
-    if (!mensagem) {
-      $('msgContato').textContent = 'Escreva sua mensagem primeiro.';
-      form.mensagem.focus();
-      return;
-    }
-    const texto = `Olá! Meu nome é ${nome || '—'}. Meu telefone: ${telefone || '—'}. ${mensagem}`;
-    window.open(`https://wa.me/${ZAP}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
-  });
 })();
