@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR" data-tema="escuro">
 <head>
@@ -47,7 +46,6 @@
   </div>
 </header>
 
-<!-- SITE PÚBLICO -->
 <main id="principal">
 
   <section id="inicio" class="hero">
@@ -116,10 +114,15 @@
   <section id="servicos" class="secao alt">
     <div class="miolo">
       <h2>Serviços realizados</h2>
-      <p class="sub">
-        Alguns trabalhos que já fizemos. Toque na foto para ampliar.
-      </p>
-      <div class="grade" id="grade-servicos"></div>
+      <p class="sub">Confira alguns dos trabalhos que já realizamos.</p>
+
+      <details class="galeria-recolhivel">
+        <summary>
+          <span>Ver fotos dos serviços realizados</span>
+          <span class="galeria-seta" aria-hidden="true">⌄</span>
+        </summary>
+        <div class="grade" id="grade-servicos"></div>
+      </details>
     </div>
   </section>
 
@@ -128,15 +131,22 @@
     <p class="sub">
       Conheça alguns dos tecidos, lonas e materiais utilizados em nossos trabalhos.
     </p>
-    <div class="grade" id="grade-materiais"></div>
+
+    <details class="galeria-recolhivel">
+      <summary>
+        <span>Ver fotos dos materiais</span>
+        <span class="galeria-seta" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="grade" id="grade-materiais"></div>
+    </details>
   </section>
 
   <section id="contato" class="secao alt">
     <div class="miolo">
       <h2>Contato</h2>
       <p class="sub">
-        Atendemos Alterosa e toda a região. Chame no WhatsApp ou deixe
-        sua mensagem aqui.
+        Atendemos Alterosa e toda a região. Entre em contato pelo WhatsApp
+        para tirar dúvidas ou solicitar seu orçamento.
       </p>
 
       <div class="contato-grid">
@@ -158,38 +168,20 @@
             </a>
           </p>
 
-          <p>Buscamos e entregamos em qualquer cidade.</p>
+          <p>Buscamos e entregamos em qualquer cidade da região.</p>
         </div>
 
-        <form id="formContato" class="form" name="contato" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-          <input type="hidden" name="form-name" value="contato">
-          <p hidden><label>Não preencha: <input name="bot-field"></label></p>
-          <label>
-            Seu nome
-            <input name="nome" required maxlength="80" autocomplete="name">
-          </label>
-
-          <label>
-            Telefone / WhatsApp
-            <input name="telefone" maxlength="30" autocomplete="tel"
-              inputmode="tel" placeholder="(35) 99999-9999">
-          </label>
-
-          <label>
-            Mensagem
-            <textarea name="mensagem" rows="4" required maxlength="1500"
-              placeholder="Conte o que você precisa: toldo, reforma de sofá..."></textarea>
-          </label>
-
-          <div class="botoes">
-            <button class="btn zap" type="submit">Enviar mensagem</button>
-            <button class="btn sec" type="button" id="btnZapForm">
-              Enviar pelo WhatsApp
-            </button>
-          </div>
-
-          <p class="aviso" id="msgContato" role="status"></p>
-        </form>
+        <div class="contato-whatsapp">
+          <p>
+            Será um prazer atender você! Clique no botão abaixo para iniciar
+            uma conversa diretamente pelo WhatsApp.
+          </p>
+          <a class="btn zap" id="btnContatoWhatsApp"
+            href="https://wa.me/5535998256383?text=Ol%C3%A1%21%20Tudo%20bem%3F%20Gostaria%20de%20saber%20se%20voc%C3%AAs%20t%C3%AAm%20disponibilidade%20para%20realizar%20um%20or%C3%A7amento.%20Poderiam%20me%20orientar%20sobre%20os%20pr%C3%B3ximos%20passos%3F%20Desde%20j%C3%A1%2C%20agrade%C3%A7o%21"
+            target="_blank" rel="noopener">
+            Enviar pelo WhatsApp
+          </a>
+        </div>
       </div>
     </div>
   </section>
