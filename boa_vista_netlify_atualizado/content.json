@@ -1,5 +1,172 @@
 {
   "toldos": [],
-  "servicos": [],
-  "materiais": []
+  "servicos": [
+    {
+      "imagem": "img/1.jpeg"
+    },
+    {
+      "imagem": "img/2.jpeg"
+    },
+    {
+      "imagem": "img/3.jpeg"
+    },
+    {
+      "imagem": "img/4.jpeg"
+    },
+    {
+      "imagem": "img/5.jpeg"
+    },
+    {
+      "imagem": "img/6.jpeg"
+    },
+    {
+      "imagem": "img/7.jpeg"
+    },
+    {
+      "imagem": "img/8.jpeg"
+    },
+    {
+      "imagem": "img/9.jpeg"
+    },
+    {
+      "imagem": "img/10.jpeg"
+    },
+    {
+      "imagem": "img/11.jpeg"
+    },
+    {
+      "imagem": "img/12.jpeg"
+    },
+    {
+      "imagem": "img/13.jpeg"
+    },
+    {
+      "imagem": "img/14.jpeg"
+    },
+    {
+      "imagem": "img/15.jpeg"
+    },
+    {
+      "imagem": "img/16.jpeg"
+    },
+    {
+      "imagem": "img/17.jpeg"
+    },
+    {
+      "imagem": "img/18.jpeg"
+    },
+    {
+      "imagem": "img/19.jpeg"
+    },
+    {
+      "imagem": "img/20.jpeg"
+    },
+    {
+      "imagem": "img/30.jpeg"
+    },
+    {
+      "imagem": "img/31.jpeg"
+    },
+    {
+      "imagem": "img/32.jpeg"
+    },
+    {
+      "imagem": "img/33.jpeg"
+    },
+    {
+      "imagem": "img/34.jpeg"
+    },
+    {
+      "imagem": "img/35.jpeg"
+    },
+    {
+      "imagem": "img/36.jpeg"
+    },
+    {
+      "imagem": "img/37.jpeg"
+    },
+    {
+      "imagem": "img/38.jpeg"
+    },
+    {
+      "imagem": "img/39.jpeg"
+    },
+    {
+      "imagem": "img/40.jpeg"
+    },
+    {
+      "imagem": "img/41.jpeg"
+    },
+    {
+      "imagem": "img/42.jpeg"
+    },
+    {
+      "imagem": "img/43.jpeg"
+    },
+    {
+      "imagem": "img/44.jpeg"
+    },
+    {
+      "imagem": "img/45.jpeg"
+    },
+    {
+      "imagem": "img/46.jpeg"
+    },
+    {
+      "imagem": "img/47.jpeg"
+    },
+    {
+      "imagem": "img/48.jpeg"
+    },
+    {
+      "imagem": "img/49.jpeg"
+    },
+    {
+      "imagem": "img/50.jpeg"
+    },
+    {
+      "imagem": "img/51.jpeg"
+    },
+    {
+      "imagem": "img/52.jpeg"
+    },
+    {
+      "imagem": "img/53.jpeg"
+    },
+    {
+      "imagem": "img/54.jpeg"
+    },
+    {
+      "imagem": "img/55.jpeg"
+    }
+  ],
+  "materiais": [
+    {
+      "imagem": "img/21.jpeg"
+    },
+    {
+      "imagem": "img/22.jpeg"
+    },
+    {
+      "imagem": "img/23.jpeg"
+    },
+    {
+      "imagem": "img/24.jpeg"
+    },
+    {
+      "imagem": "img/25.jpeg"
+    },
+    {
+      "imagem": "img/26.jpeg"
+    },
+    {
+      "imagem": "img/27.jpeg"
+    },
+    {
+      "imagem": "img/28.jpeg"
+    },
+    {
+      "imagem": "img/29.jpeg"
+    }
+  ]
 }
