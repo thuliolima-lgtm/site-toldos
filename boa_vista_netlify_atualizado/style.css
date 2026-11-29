@@ -1199,3 +1199,156 @@ dialog::backdrop {
     transition: none !important;
   }
 }
+
+
+/* =========================================
+   GALERIAS RECOLHÍVEIS E FOTOS AMPLIADAS
+========================================= */
+
+.galeria-recolhivel {
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  background: var(--card);
+  overflow: hidden;
+}
+
+.galeria-recolhivel summary {
+  min-height: 58px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--texto);
+  font-weight: 700;
+}
+
+.galeria-recolhivel summary::-webkit-details-marker {
+  display: none;
+}
+
+.galeria-recolhivel summary:hover {
+  background: var(--card2);
+}
+
+.galeria-seta {
+  font-size: 1.5rem;
+  transition: transform .2s;
+}
+
+.galeria-recolhivel[open] .galeria-seta {
+  transform: rotate(180deg);
+}
+
+.galeria-recolhivel .grade {
+  padding: 0 14px 14px;
+}
+
+.card .foto-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  display: block;
+  width: 100%;
+}
+
+.card .foto-btn img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.visualizador-foto {
+  width: min(1100px, calc(100% - 24px));
+  max-width: none;
+  height: min(90vh, 900px);
+  max-height: 90vh;
+  padding: 48px 16px 16px;
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  background: rgba(10, 10, 10, .97);
+  overflow: hidden;
+}
+
+.visualizador-foto::backdrop {
+  background: rgba(0, 0, 0, .88);
+}
+
+.visualizador-foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.fechar-visualizador {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.contato-whatsapp {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+  padding: 22px;
+  background: var(--card);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+}
+
+.contato-whatsapp p {
+  margin: 0;
+  color: var(--suave);
+}
+
+@media (max-width: 560px) {
+  .galeria-recolhivel summary {
+    min-height: 54px;
+    padding: 12px 14px;
+    font-size: .95rem;
+  }
+
+  .galeria-recolhivel .grade {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 0 10px 10px;
+  }
+
+  .card .foto-btn img {
+    height: auto;
+    max-height: 280px;
+    object-fit: contain;
+    background: var(--bg2);
+  }
+
+  .visualizador-foto {
+    width: calc(100% - 16px);
+    height: 88vh;
+    max-height: 88vh;
+    padding: 48px 8px 8px;
+  }
+
+  .contato-whatsapp {
+    padding: 16px;
+  }
+
+  .contato-whatsapp .btn {
+    width: 100%;
+  }
+}
